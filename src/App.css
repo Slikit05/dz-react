@@ -1,0 +1,11 @@
+.section-head {
+  .section-head__wrapper {
+    max-width: 588px;
+  }
+}
+
+.flex-row {
+  display: grid;
+  grid-template-columns: 1fr 119px;
+  gap: 8px;
+}

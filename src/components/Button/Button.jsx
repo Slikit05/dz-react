@@ -1,9 +1,11 @@
 import './Button.css'
 
-function Button({ children }) {
+function Button({ children, click }) {
 
   return (
-    <button className='button'>{ children }</button>
+    <button className='button' onClick={click}>
+      { children }
+    </button>
   )
 }
 
