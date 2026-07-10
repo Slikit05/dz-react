@@ -1,0 +1,28 @@
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 19px 16px;
+  border: 1px solid #323B54;
+  background: rgba(0, 0, 0, 0.10);
+
+  input {
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 16px;
+    width: 100%;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  img {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
