@@ -1,4 +1,6 @@
 .section-head {
+  margin-bottom: 84px;
+  
   .section-head__wrapper {
     max-width: 588px;
   }

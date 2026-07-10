@@ -4,8 +4,60 @@ import Paragraph from "./components/Paragraph/Paragraph";
 import Button from "./components/Button/Button";
 import SearchInput from "./components/SearchInput/SearchInput";
 import Header from "./components/Header/Header";
+import CatalogGrid from "./components/CatalogGrid/CatalogGrid";
 
 function App() {
+  const catalog = [
+    {
+      id: 1,
+      img: "src/assets/img/movie-1.jpg",
+      name: "Black Widow",
+      rating: 423,
+    },
+    {
+      id: 2,
+      img: "src/assets/img/movie-2.jpg",
+      name: "Shang Chi",
+      rating: 246,
+    },
+    {
+      id: 3,
+      img: "src/assets/img/movie-3.jpg",
+      name: "Loki",
+      rating: 235,
+    },
+    {
+      id: 4,
+      img: "src/assets/img/movie-4.jpg",
+      name: "How I Met Your Mother",
+      rating: 657,
+    },
+    {
+      id: 5,
+      img: "src/assets/img/movie-5.jpg",
+      name: "Money Heist",
+      rating: 345,
+    },
+    {
+      id: 6,
+      img: "src/assets/img/movie-6.jpg",
+      name: "Friends",
+      rating: 123,
+    },
+    {
+      id: 7,
+      img: "src/assets/img/movie-7.jpg",
+      name: "The Big Bang Theory",
+      rating: 347,
+    },
+    {
+      id: 8,
+      img: "src/assets/img/movie-8.jpg",
+      name: "Two And a Half Men",
+      rating: 213,
+    },
+  ];
+
   const testFunction = () => {
     console.log("Найдено");
   };
@@ -53,6 +105,7 @@ function App() {
           </div>
         </div>
       </section>
+      <CatalogGrid catalog={catalog} />
     </>
   );
 }
