@@ -1,9 +1,9 @@
-import './SearchInput.css'
+import styles from './SearchInput.module.css'
 
 function SearchInput({ icon, placeholder }) {
 
   return (
-    <label className="search-input">
+    <label className={styles['search-input']}>
       { icon ? icon : null }
       <input type="text" placeholder={ placeholder } />
     </label>

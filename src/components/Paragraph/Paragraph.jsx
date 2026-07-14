@@ -1,9 +1,9 @@
-import './Paragraph.css'
+import styles from './Paragraph.module.css'
 
 function Paragraph({size=16, children}) {
 
   return (
-    <p className="paragraph" style={{fontSize: size + 'px'}}>{ children }</p>
+    <p className={styles.paragraph} style={{fontSize: size + 'px'}}>{ children }</p>
   )
 }
 

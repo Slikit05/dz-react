@@ -1,4 +1,4 @@
-import "./App.css";
+import styles from "./App.module.css";
 import Title from "./components/Title/Title";
 import Paragraph from "./components/Paragraph/Paragraph";
 import Button from "./components/Button/Button";
@@ -90,15 +90,15 @@ function App() {
   return (
     <>
       <Header />
-      <section className="section-head">
+      <section className={styles['section-head']}>
         <div className="container">
-          <div className="section-head__wrapper">
+          <div className={styles['section-head__wrapper']}>
             <Title>Поиск</Title>
             <Paragraph size={18}>
               Введите название фильма, сериала или мультфильма для поиска и
               добавления в избранное.
             </Paragraph>
-            <div className="flex-row">
+            <div className={styles['flex-row']}>
               <SearchInput icon={iconSearch} placeholder="Введите название" />
               <Button click={testFunction}>Искать</Button>
             </div>
