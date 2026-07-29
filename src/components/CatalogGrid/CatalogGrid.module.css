@@ -1,0 +1,10 @@
+.catalog-grid {
+  padding-bottom: 58px;
+
+  .catalog-grid__wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(1px, 1fr));
+    column-gap: 24px;
+    row-gap: 16px;
+  }
+}
