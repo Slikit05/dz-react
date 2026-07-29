@@ -12,7 +12,7 @@ function App() {
   const [userLogin, setUserLogin] = useState(() => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    return users.length > 0 ? users[users.length - 1].name : "";
+    return users.find((user) => user.isLogined)?.name || "";
   });
 
   const catalog = [
@@ -104,12 +104,20 @@ function App() {
       );
 
       if (!existingUser) {
-        setUserLogin(valueName);
-
-        users.push({
-          name: valueName,
+        const newUser = {
+          name: valueName.trim(),
           isLogined: true,
-        });
+        };
+
+        users.push(newUser);
+
+        setUserLogin(newUser.name);
+
+        localStorage.setItem("users", JSON.stringify(users));
+      } else {
+        existingUser.isLogined = true;
+
+        setUserLogin(existingUser.name);
 
         localStorage.setItem("users", JSON.stringify(users));
       }
@@ -117,8 +125,9 @@ function App() {
   };
 
   const exitUser = () => {
-    const updatedUsers = JSON.parse(localStorage.getItem("users")).filter(
-      (user) => user.name !== userLogin,
+    const updatedUsers = JSON.parse(localStorage.getItem("users")).map(
+      (user) =>
+        user.name === userLogin ? { ...user, isLogined: false } : user,
     );
 
     setUserLogin("");
