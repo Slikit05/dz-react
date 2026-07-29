@@ -1,9 +1,9 @@
 import styles from './Button.module.css'
 
-function Button({ children, click }) {
+function Button({ children, onClick }) {
 
   return (
-    <button className={styles.button} onClick={click}>
+    <button className={styles.button} onClick={onClick}>
       { children }
     </button>
   )

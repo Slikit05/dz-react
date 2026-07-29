@@ -1,6 +1,7 @@
 import styles from './Header.module.css'
 
-function Header() {
+function Header({ userLogin, exitUser }) {
+
 
   return (
     <header className={styles.header}>
@@ -21,7 +22,16 @@ function Header() {
                 <a href="#" className={styles['header__link']}>Мои фильмы</a>
                 <span className={styles.current}>2</span>
               </li>
-              <li className={styles['header__item']}>
+              {userLogin ? <li className={styles['header__item']}>                
+                <a href="#" className={styles['header__link']}>{userLogin}</a>
+                <div className={styles['header__item-icon']}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="6" r="4" stroke="#9BA5B7" stroke-width="1.5"/>
+                    <ellipse cx="12" cy="17" rx="7" ry="4" stroke="#9BA5B7" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </li> : ''}
+              {!userLogin ? <li className={styles['header__item']}>
                 <a href="#" className={styles['header__link']}>Войти</a>
                 <div className={styles['header__item-icon']}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -30,7 +40,10 @@ function Header() {
                     <path d="M6 12L15 12M12.5 9.5L15 12L12.5 14.5" stroke="#9BA5B7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-              </li>
+              </li> : <li className={styles['header__item']}>
+                <span className={styles['header__link']} onClick={exitUser}>Выйти</span>
+              </li>}     
+              
             </ul>
           </nav>
         </div>

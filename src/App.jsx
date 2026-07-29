@@ -2,11 +2,19 @@ import styles from "./App.module.css";
 import Title from "./components/Title/Title";
 import Paragraph from "./components/Paragraph/Paragraph";
 import Button from "./components/Button/Button";
-import SearchInput from "./components/SearchInput/SearchInput";
+import Input from "./components/Input/Input";
 import Header from "./components/Header/Header";
 import CatalogGrid from "./components/CatalogGrid/CatalogGrid";
+import { useState } from "react";
 
 function App() {
+  const [valueName, setValueName] = useState("");
+  const [userLogin, setUserLogin] = useState(() => {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    return users.length > 0 ? users[users.length - 1].name : "";
+  });
+
   const catalog = [
     {
       id: 1,
@@ -87,20 +95,66 @@ function App() {
     </svg>
   );
 
+  const handleClick = () => {
+    if (valueName) {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+
+      const existingUser = users.find(
+        (user) => user.name.toLowerCase() === valueName.trim().toLowerCase(),
+      );
+
+      if (!existingUser) {
+        setUserLogin(valueName);
+
+        users.push({
+          name: valueName,
+          isLogined: true,
+        });
+
+        localStorage.setItem("users", JSON.stringify(users));
+      }
+    }
+  };
+
+  const exitUser = () => {
+    const updatedUsers = JSON.parse(localStorage.getItem("users")).filter(
+      (user) => user.name !== userLogin,
+    );
+
+    setUserLogin("");
+
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
+  };
+
   return (
     <>
-      <Header />
-      <section className={styles['section-head']}>
+      <Header userLogin={userLogin} exitUser={exitUser} />
+      <section className={styles["section-head"]}>
         <div className="container">
-          <div className={styles['section-head__wrapper']}>
+          <div className={styles["section-head__wrapper"]}>
+            <div className={styles["grid-column"]}>
+              <Title>Вход</Title>
+              <Input
+                placeholder="Ваше имя"
+                value={valueName}
+                onChange={(event) => setValueName(event.target.value)}
+              />
+              <Button onClick={handleClick}>Войти в профиль</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className={styles["section-head"]}>
+        <div className="container">
+          <div className={styles["section-head__wrapper"]}>
             <Title>Поиск</Title>
             <Paragraph size={18}>
               Введите название фильма, сериала или мультфильма для поиска и
               добавления в избранное.
             </Paragraph>
-            <div className={styles['flex-row']}>
-              <SearchInput icon={iconSearch} placeholder="Введите название" />
-              <Button click={testFunction}>Искать</Button>
+            <div className={styles["grid-row"]}>
+              <Input icon={iconSearch} placeholder="Введите название" />
+              <Button onClick={testFunction}>Искать</Button>
             </div>
           </div>
         </div>

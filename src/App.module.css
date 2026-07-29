@@ -6,8 +6,19 @@
   }
 }
 
-.flex-row {
+.grid-row {
   display: grid;
   grid-template-columns: 1fr 119px;
   gap: 8px;
+}
+
+.grid-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 27px;
+}
+
+.grid-column button {
+  width: auto;
+  max-width: 200px;
 }
